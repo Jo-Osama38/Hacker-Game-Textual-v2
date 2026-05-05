@@ -39,11 +39,71 @@ class HackerApp(App):
         self.value = event.value.strip().lower()
         value_list = self.value.split(" ",1)
 
+        if self.value == "help" and self.num_mission < 4:
+
+            self.hestory += "> help\n"
+            self.hestory += "  commands:  decode / ls / open / login / solve / hint / exit \n\n"
+            self.query_one("#hestory").update(self.hestory)
+
+    
+    #mission 1
+
+        elif value_list[0] == "decode" and len (value_list) != 2 and self.num_mission ==1:
+            self.hestory += f"> {self.value} \n"
+            self.hestory += "command error You must write The passname  \n\n"
+            self.query_one("#hestory").update(self.hestory)
+        
+        elif value_list[0] == "decode" and value_list[1] != "zeus"and self.num_mission ==1:
+            self.hestory += f"> {self.value} \n"
+            self.hestory += "The passname is worng you must understand the message \n\n"
+            self.query_one("#hestory").update(self.hestory)
+
+        elif value_list[0] == "decode" and value_list[1] == "zeus"and self.num_mission ==1:
+            self.hestory = "[[ ACCESS LEVEL 1 UNLOCKED ]] \nLevel 2:\nExplore the system\nAnd try login \nType ls \n\n"
+            self.query_one("#hestory").update(self.hestory)
+            self.num_hint = 0 
+            self.num_mission = 2
+
+        elif self.value =="hint" and self.num_mission == 1:
+            if self.num_hint == 0:
+                self.hestory += f"> {self.value} 1 \n"
+                self.hestory += "[AI]: Try Converting the numbers to letters\n\n"
+                self.query_one("#hestory").update(self.hestory)
+                self.num_hint =1
+
+            elif self.num_hint == 1 :
+                self.hestory += f"> {self.value} 2 \n"
+                self.hestory += "[AI]: example:\n A = 1\n B = 2\n D = 4\n\n"
+                self.query_one("#hestory").update(self.hestory)
+                self.num_hint = 2
+            
+            elif self.num_hint == 2 :
+                self.hestory += f"> {self.value} 3 \n"
+                self.hestory += "[AI]: 21 = U and \nReplace the first letter with the letter 'Z'\n\n"
+                self.query_one("#hestory").update(self.hestory)
+                self.num_hint = 3
+            
+            elif self.num_hint == 3 :
+                self.hestory += f"> {self.value}\n"
+                self.hestory += "[AI]: You have used all hints \n\n"
+                self.query_one("#hestory").update(self.hestory)
+
+    #misson 2
+
+        elif self.value == "ls" and self.num_mission == 2  :
+            self.hestory += f"> {self.value} \n"
+            self.hestory += "Files:\nusers\nlogs\nsystem\n.secret\n\n"
+            self.query_one("#hestory").update(self.hestory)
+
+        
+        
 
 
 
 
-        if self.value == "clear":
+
+
+        elif self.value == "clear":
             self.hestory = ""
             self.query_one("#hestory").update(self.hestory)
 
