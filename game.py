@@ -27,4 +27,42 @@ class HackerApp(App):
         with Horizontal(id="input"):
             yield Static(">" ,id="prompet")
             yield self.input
+
+    def _on_key(self, event):
+        if event.key == "up":
+            self.input.value = self.value
+            self.input.cursor_position = len(self.value)
+
     
+
+    def on_input_submitted(self,event):
+        self.value = event.value.strip().lower()
+        value_list = self.value.split(" ",1)
+
+
+
+
+
+        if self.value == "clear":
+            self.hestory = ""
+            self.query_one("#hestory").update(self.hestory)
+
+        elif self.value == "exit" :
+            self.exit()
+            return
+        
+        else:
+            self.hestory += f"> {self.value} \n"
+            self.hestory += "  unkown command here \n\n"
+            self.query_one("#hestory").update(self.hestory)
+
+        self.input.value = ""
+
+HackerApp().run()
+
+
+
+
+
+
+
