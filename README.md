@@ -18,10 +18,6 @@ Missions and more
 ![Game Image](image_hacker_game.png)
 
 
----
-## Experience Video
-
-https://hackclub.enterprise.slack.com/files/U0A8S3W5204/F0B1YB84B29/screen_recording_2026-05-06_at_7.06.55_pm.mov
 
 
 ##  Author (Youssef Osama)
