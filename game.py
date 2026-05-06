@@ -39,6 +39,10 @@ class HackerApp(App):
         self.value = event.value.strip().lower()
         value_list = self.value.split(" ",1)
 
+        command = value_list[0]
+        argument = value_list[1] if len(value_list) > 1 else None
+
+
         if self.value == "help" and self.num_mission < 4:
 
             self.hestory += "> help\n"
@@ -95,13 +99,93 @@ class HackerApp(App):
             self.hestory += "Files:\nusers\nlogs\nsystem\n.secret\n\n"
             self.query_one("#hestory").update(self.hestory)
 
+        elif command == "open" and self.num_mission == 2:
+            if argument is None :
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "You must write file\n\n"
+                self.query_one("#hestory").update(self.hestory)
+
+            
+            elif  value_list[1] == "users":
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "=== USERS ===\nadmin\nguest\ntext_user \n\nNote:\nadmin is the main account\n\n"
+                self.query_one("#hestory").update(self.hestory)
+                self.conut_files += 1
+
+            
+            elif  value_list[1] == "log":
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "User: admin\nLast login: failed\ncredentials changed in 2018\n\n"
+                self.query_one("#hestory").update(self.hestory)
+                self.conut_files += 1
+
+            elif  argument == "system" :
+                self.hestory += f"> {self.value} \n"
+                self.hestory += '=== SYSTEM CONFIG ===\nEncryption: ENABLED\nSecurity Layer: ACTIVE\n...\nLog:\n"System relies on patterns..."\n"Observe before acting" \n\n'
+                self.query_one("#hestory").update(self.hestory)
+                self.conut_files += 1
+
+            
+            elif  argument == ".secret":
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "Don't trust everything you see\nKey fragment: CAT\n\n"
+                self.query_one("#hestory").update(self.hestory)
+                self.conut_files += 1
+
+            
+            elif  argument not in  ["users","logs","system",".secret"]  :
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "file not found ❌\n\n"
+                self.query_one("#hestory").update(self.hestory)
+            
+        elif value_list[0] == "login" and self.num_mission == 2 and self.conut_files < 3 :
+            self.hestory += f"> {self.value} \n"
+            self.hestory += "You need to find the password first ❌ \n\n"
+            self.query_one("#hestory").update(self.hestory)
+    
+
+        elif value_list[0] == "login" and len (value_list) < 2 and self.num_mission == 2:
+            self.hestory += f"> {self.value} \n"
+            self.hestory += "command error You must write password \n\n"
+            self.query_one("#hestory").update(self.hestory)
+
+        elif value_list[0] == "login"  and self.num_mission == 2:
+            if value_list[1] in ["admin2018","admin 2018"]:
+                self.hestory = "[[ ACCESS LEVEL 2 GRANTED ]]\n Logical thinking detected\n\n[ WARNING: Firewall active ] \n(Q1) Solve pattern: \n\n2 -> 4\n3 -> 9\n4 ->16\n5 -> ?\n\n"
+                self.query_one("#hestory").update(self.hestory)
+                self.num_mission = 3
+            else:
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "Worng password \nAccess Denied ❌\n\n"
+                self.query_one("#hestory").update(self.hestory)
+
+
+
+        elif self.value =="hint" and self.num_mission == 2:
+            if self.num_hint == 0:
+                self.hestory += f"> {self.value} 1 \n"
+                self.hestory += "  [AI]:Focus on the admin data...\n  [AI]:Something important happened in a specific year\n\n"
+                self.query_one("#hestory").update(self.hestory)
+                self.num_hint =1
+
+            elif self.num_hint == 1 :
+                self.hestory += f"> {self.value} 2 \n"
+                self.hestory += "  [AI]:To access the system, you need to use the login command\n  [AI]:Think in terms of user + password\n\n"
+                self.query_one("#hestory").update(self.hestory)
+                self.num_hint = 2
+
+            elif self.num_hint == 2 :
+                self.hestory += f"> {self.value} 2 \n"
+                self.hestory += "[AI]: The password is likely conneted to the admin and the year of change\n[AI]: Try combining them\n\n"
+                self.query_one("#hestory").update(self.hestory)
+                self.num_hint = 3
+
+            elif self.num_hint == 3 :
+                self.hestory += f"> {self.value}\n"
+                self.hestory += "  [AI]:You have used all hints \n\n"
+                self.query_one("#hestory").update(self.hestory)
+            
         
-        
-
-
-
-
-
 
         elif self.value == "clear":
             self.hestory = ""
