@@ -2,8 +2,8 @@ from textual.app import App
 from textual.widgets import Static , Input 
 from textual.containers import Horizontal
 
-class HackerApp(App):
 
+class HackerApp(App):
     CSS_PATH = "style.css"
 
     def on_mount(self):
@@ -16,7 +16,6 @@ class HackerApp(App):
         self.conut_files = 0
         self.memory = 0 
         self.truth = False
-        
 
     def compose(self):
         self.input = Input(placeholder="commands...")
@@ -33,7 +32,6 @@ class HackerApp(App):
             self.input.value = self.value
             self.input.cursor_position = len(self.value)
 
-    
 
     def on_input_submitted(self,event):
         self.value = event.value.strip().lower()
@@ -42,15 +40,13 @@ class HackerApp(App):
         command = value_list[0]
         argument = value_list[1] if len(value_list) > 1 else None
 
-
         if self.value == "help" and self.num_mission < 4:
 
             self.hestory += "> help\n"
             self.hestory += "  commands:  decode / ls / open / login / solve / hint / exit \n\n"
             self.query_one("#hestory").update(self.hestory)
 
-    
-    #mission 1
+        # mission 1
 
         elif value_list[0] == "decode" and len (value_list) != 2 and self.num_mission ==1:
             self.hestory += f"> {self.value} \n"
@@ -59,9 +55,9 @@ class HackerApp(App):
         
         elif value_list[0] == "decode" and value_list[1] != "zeus"and self.num_mission ==1:
             self.hestory += f"> {self.value} \n"
-            self.hestory += "The passname is worng you must understand the message \n\n"
+            self.hestory += "The passname is worng you must understand the message\n\n"
             self.query_one("#hestory").update(self.hestory)
-
+        
         elif value_list[0] == "decode" and value_list[1] == "zeus"and self.num_mission ==1:
             self.hestory = "[[ ACCESS LEVEL 1 UNLOCKED ]] \nLevel 2:\nExplore the system\nAnd try login \nType ls \n\n"
             self.query_one("#hestory").update(self.hestory)
@@ -92,7 +88,7 @@ class HackerApp(App):
                 self.hestory += "[AI]: You have used all hints \n\n"
                 self.query_one("#hestory").update(self.hestory)
 
-    #misson 2
+    #mission 2
 
         elif self.value == "ls" and self.num_mission == 2  :
             self.hestory += f"> {self.value} \n"
@@ -105,61 +101,60 @@ class HackerApp(App):
                 self.hestory += "You must write file\n\n"
                 self.query_one("#hestory").update(self.hestory)
 
-            
             elif  value_list[1] == "users":
                 self.hestory += f"> {self.value} \n"
                 self.hestory += "=== USERS ===\nadmin\nguest\ntext_user \n\nNote:\nadmin is the main account\n\n"
                 self.query_one("#hestory").update(self.hestory)
                 self.conut_files += 1
 
-            
-            elif  value_list[1] == "log":
+            elif  argument == "logs":
                 self.hestory += f"> {self.value} \n"
                 self.hestory += "User: admin\nLast login: failed\ncredentials changed in 2018\n\n"
                 self.query_one("#hestory").update(self.hestory)
                 self.conut_files += 1
-
+            
             elif  argument == "system" :
                 self.hestory += f"> {self.value} \n"
                 self.hestory += '=== SYSTEM CONFIG ===\nEncryption: ENABLED\nSecurity Layer: ACTIVE\n...\nLog:\n"System relies on patterns..."\n"Observe before acting" \n\n'
                 self.query_one("#hestory").update(self.hestory)
                 self.conut_files += 1
 
-            
             elif  argument == ".secret":
                 self.hestory += f"> {self.value} \n"
                 self.hestory += "Don't trust everything you see\nKey fragment: CAT\n\n"
                 self.query_one("#hestory").update(self.hestory)
                 self.conut_files += 1
 
-            
             elif  argument not in  ["users","logs","system",".secret"]  :
                 self.hestory += f"> {self.value} \n"
-                self.hestory += "file not found ❌\n\n"
+                self.hestory += "file not found \n\n"
                 self.query_one("#hestory").update(self.hestory)
-            
+        
+        #==== login 
+
         elif value_list[0] == "login" and self.num_mission == 2 and self.conut_files < 3 :
             self.hestory += f"> {self.value} \n"
-            self.hestory += "You need to find the password first ❌ \n\n"
+            self.hestory += "You need to find the password first \n\n"
             self.query_one("#hestory").update(self.hestory)
-    
-
+        
         elif value_list[0] == "login" and len (value_list) < 2 and self.num_mission == 2:
             self.hestory += f"> {self.value} \n"
             self.hestory += "command error You must write password \n\n"
             self.query_one("#hestory").update(self.hestory)
 
+
         elif value_list[0] == "login"  and self.num_mission == 2:
             if value_list[1] in ["admin2018","admin 2018"]:
-                self.hestory = "[[ ACCESS LEVEL 2 GRANTED ]]\n Logical thinking detected\n\n[ WARNING: Firewall active ] \n(Q1) Solve pattern: \n\n2 -> 4\n3 -> 9\n4 ->16\n5 -> ?\n\n"
+                self.hestory = "[[ ACCESS LEVEL 2 GRANTED  ]]\n Logical thinking detected\n\n[ WARNING: Firewall active ] \n(Q1) Solve pattern: \n\n2 -> 4\n3 -> 9\n4 ->16\n5 -> ?\n\n"
                 self.query_one("#hestory").update(self.hestory)
                 self.num_mission = 3
             else:
                 self.hestory += f"> {self.value} \n"
-                self.hestory += "Worng password \nAccess Denied ❌\n\n"
+                self.hestory += "Worng password \nAccess Denied \n\n"
                 self.query_one("#hestory").update(self.hestory)
 
 
+        #====
 
         elif self.value =="hint" and self.num_mission == 2:
             if self.num_hint == 0:
@@ -173,31 +168,35 @@ class HackerApp(App):
                 self.hestory += "  [AI]:To access the system, you need to use the login command\n  [AI]:Think in terms of user + password\n\n"
                 self.query_one("#hestory").update(self.hestory)
                 self.num_hint = 2
-
+            
             elif self.num_hint == 2 :
-                self.hestory += f"> {self.value} 2 \n"
-                self.hestory += "[AI]: The password is likely conneted to the admin and the year of change\n[AI]: Try combining them\n\n"
+                self.hestory += f"> {self.value} 3 \n"
+                self.hestory += "  [AI]: The password is likely conneted to the admin and the year of change\n  [AI]: Try combining them\n\n"
                 self.query_one("#hestory").update(self.hestory)
                 self.num_hint = 3
-
+            
             elif self.num_hint == 3 :
                 self.hestory += f"> {self.value}\n"
                 self.hestory += "  [AI]:You have used all hints \n\n"
                 self.query_one("#hestory").update(self.hestory)
-            
-        
-    # mission 3 
+
+
+
+    # mission 3
 
         elif value_list[0] == "solve" and self.num_mission  not in [3,3.5]:
                     self.hestory += f"> {self.value} \n"
-                    self.hestory += "You need to find the mission first ❌\n\n"
+                    self.hestory += "You need to find the mission first \n\n"
                     self.query_one("#hestory").update(self.hestory)
+                
+
 
         elif command == "solve" and self.num_mission == 3:
             if argument is None:
                 self.hestory += f"> {self.value} \n"
                 self.hestory += "command error You must write number \n\n"
                 self.query_one("#hestory").update(self.hestory)
+
             elif  not argument.isdigit():
                 self.hestory += f"> {self.value} \n"
                 self.hestory += "envaled value try again \n\n"
@@ -262,7 +261,6 @@ class HackerApp(App):
                 self.hestory += "[[SYSTEM BREACH DETECTED]]\n Accessing ZEUS CORE...\n\n...\n\nWarning:\nThis system is not what it seems\n\nNew file detected \n secret.enc\n\n"
                 self.num_mission = 4
 
-        
         elif self.value =="hint" and self.num_mission == 3.5 :
                 if self.num_hint == 0:
                     self.hestory += f"> {self.value} 1 \n"
@@ -291,8 +289,10 @@ class HackerApp(App):
                 elif self.num_hint == 4 :
                     self.hestory += f"> {self.value}\n"
                     self.hestory += "  [AI]:You have used all hints \n\n"
-                    self.query_one("#hestory").update(self.hestory)  
+                    self.query_one("#hestory").update(self.hestory)   
 
+
+                #====
 
     # minsion 4
 
@@ -315,20 +315,70 @@ class HackerApp(App):
 
                 elif  argument !="secret.enc" :
                         self.hestory += f"> {self.value} \n"
-                        self.hestory += "file is not found ❌\n\n"
+                        self.hestory += "file is not found \n\n"
                         self.query_one("#hestory").update(self.hestory)
         
 
+    # mission 5
 
-         
-            
+        elif self.value == "help" and self.num_mission >= 4:
+            self.hestory += "> help\n"
+            self.hestory += " Avalible commands: memory \ trace \ help \ exit \n\n"
+            self.query_one("#hestory").update(self.hestory)
+
+        
+        elif self.value == "memory" and self.num_mission == 5:
+            if self.memory == 0 :
+                    self.hestory += f"> {self.value} \n"
+                    self.hestory += "Searching memory archive...\n\n\nFragment 1 recovered:\n\n\"Subject 17 shows signs of self awareness\" \n\n2 fragments remaining\n\n"
+                    self.query_one("#hestory").update(self.hestory)
+                    self.memory = 1
+
+            elif self.memory == 1 :
+                    self.hestory += f"> {self.value} \n"
+                    self.hestory += "Fragment 2 recovered:\n\n\"He still believes he is an intruders\" \n\n1 fragments remaining\n\n[AI]:\nPlease stop.\nYou are not ready.\n\n"
+                    self.query_one("#hestory").update(self.hestory)
+                    self.memory = 2
+        
+            elif self.memory == 2 :
+                    self.hestory += f"> {self.value} \n"
+                    self.hestory += "Final fragment recovered:\n\nPatient: You \nProject: ZEUS\nStatus: ACTIVE\n\n\n=> New command unlocked:\n      truth\n\n"
+                    self.query_one("#hestory").update(self.hestory)
+                    self.truth = True
+                
+
+        elif self.value == "trace" and self.num_mission == 5:
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "Source:\nZEUS INTERNAL NETWORK\n\n\nNo outside user found\n\n"
+                self.query_one("#hestory").update(self.hestory)
+        
+        elif self.value == "truth" and self.num_mission == 5 and self.truth :
+                self.hestory = "[[  FINAL ACCESS GRANTED ]]\n\nZEUS CORE IS STABLE...\nBUT NOT COMPLETE\nThree possible actions detected\n\n1 - escape\n2 - trust AI\n3 - destroy system\n\n"
+                self.query_one("#hestory").update(self.hestory) 
+                self.num_mission = 6
+
+
+        elif self.num_mission == 6 and self.value in ('1',"escape") :
+                self.hestory = "Attempting escape sequende...\n\nFirewall increasting...\n\n[AI]: Leaving will erase your consciousness copy\n\nConnectio terminated...\nYou sdcaped AEUS\nBut part of you stayed behind\n\n"
+                self.query_one("#hestory").update(self.hestory)
+        
+        elif self.num_mission == 6 and self.value in ('2',"trust ai") :
+                self.hestory = "[AI]: You finally understand...\n\nZEUS was never your enemy \nIt was trying to stabillize your mind\n\nIntergration successful\nYou and ZEUS are now one system\n\n"
+                self.query_one("#hestory").update(self.hestory)
+             
+        elif self.num_mission == 6 and self.value in ('3',"destroy system") :
+                self.hestory = "Command accepted..\n\n [AI]: This action will erase everything Even you\n\n] ZEUS CORE SHUTDOWN...\nMemory Lost..\nSystem collapsed\n\n"
+                self.query_one("#hestory").update(self.hestory)
+             
+             
 
 
         elif self.value == "clear":
             self.hestory = ""
             self.query_one("#hestory").update(self.hestory)
+        
 
-        elif self.value == "exit" :
+        elif self.value == "exit":
             self.exit()
             return
         
@@ -337,13 +387,8 @@ class HackerApp(App):
             self.hestory += "  unkown command here \n\n"
             self.query_one("#hestory").update(self.hestory)
 
+        
         self.input.value = ""
 
+
 HackerApp().run()
-
-
-
-
-
-
-
