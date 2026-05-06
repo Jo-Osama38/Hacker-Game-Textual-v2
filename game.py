@@ -186,6 +186,143 @@ class HackerApp(App):
                 self.query_one("#hestory").update(self.hestory)
             
         
+    # mission 3 
+
+        elif value_list[0] == "solve" and self.num_mission  not in [3,3.5]:
+                    self.hestory += f"> {self.value} \n"
+                    self.hestory += "You need to find the mission first ❌\n\n"
+                    self.query_one("#hestory").update(self.hestory)
+
+        elif command == "solve" and self.num_mission == 3:
+            if argument is None:
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "command error You must write number \n\n"
+                self.query_one("#hestory").update(self.hestory)
+            elif  not argument.isdigit():
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "envaled value try again \n\n"
+                self.query_one("#hestory").update(self.hestory)
+
+
+            elif len(argument) != 2  and argument.isdigit():
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "Please enter 2 digits only\n\n"
+                self.query_one("#hestory").update(self.hestory)
+
+            elif  int(argument)!= 25 :
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "Worng answar Think more\n\n"
+                self.query_one("#hestory").update(self.hestory)
+
+            elif  int(argument) == 25 :
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "[ Your solve is correct ] \n\nAccess requires a 4-digit code\nAvailable digits: 2,0,1,8 No repetition allowed\n\nYou must calculate all possible combinations \n\n(Q2) How many possible codes \n\n"
+                self.query_one("#hestory").update(self.hestory)
+                self.num_mission = 3.5
+                self.num_hint = 0
+
+        elif self.value =="hint" and self.num_mission == 3 :
+                if self.num_hint == 0:
+                    self.hestory += f"> {self.value} 1 \n"
+                    self.hestory += "  [AI]: example 2x2 = 4\n  3x3 = 9 etc\n\n"
+                    self.query_one("#hestory").update(self.hestory)
+                    self.num_hint =1
+
+                elif self.num_hint == 1:
+                    self.hestory += f"> {self.value} 2 \n"
+                    self.hestory += "  [AI]: use command solve\n\n"
+                    self.query_one("#hestory").update(self.hestory)
+                    self.num_hint =2
+                
+                elif self.num_hint == 2 :
+                    self.hestory += f"> {self.value}\n"
+                    self.hestory += "  [AI]:You have used all hints \n\n"
+                    self.query_one("#hestory").update(self.hestory)
+
+        #Q2
+
+        elif command == "solve" and self.num_mission == 3.5:
+            if argument is None :
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "command error You must write guess number \n\n"
+                self.query_one("#hestory").update(self.hestory)
+
+            elif not argument.isdigit() :
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "envaled value try again  \n\n"
+                self.query_one("#hestory").update(self.hestory)
+            
+            elif int(argument) != 120 :
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "Worng answar Think more \n\n"
+                self.query_one("#hestory").update(self.hestory)
+
+            elif int(argument) == 120 :
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "[[SYSTEM BREACH DETECTED]]\n Accessing ZEUS CORE...\n\n...\n\nWarning:\nThis system is not what it seems\n\nNew file detected \n secret.enc\n\n"
+                self.num_mission = 4
+
+        
+        elif self.value =="hint" and self.num_mission == 3.5 :
+                if self.num_hint == 0:
+                    self.hestory += f"> {self.value} 1 \n"
+                    self.hestory += "  [AI]: This is not just guessing... tink mathematically\n\n"
+                    self.query_one("#hestory").update(self.hestory)
+                    self.num_hint =1
+
+                elif self.num_hint == 1:
+                    self.hestory += f"> {self.value} 2 \n"
+                    self.hestory += "  [AI]: The system follows a pattern \n Use permutations - every order counts\n\n"
+                    self.query_one("#hestory").update(self.hestory)
+                    self.num_hint =2
+                
+                elif self.num_hint == 2:
+                    self.hestory += f"> {self.value} 3 \n"
+                    self.hestory += "  [AI]: Formula\ detected:\nP = n! / (n-r)! \n\n"
+                    self.query_one("#hestory").update(self.hestory)
+                    self.num_hint =3
+
+                elif self.num_hint == 3:
+                    self.hestory += f"> {self.value} 4 \n"
+                    self.hestory += "  [AI]: n = total available items (5)\nr = number or items used in the code (4)\nP= nuber or possible arrangements\n It seems you should study math more 😅\n\n"
+                    self.query_one("#hestory").update(self.hestory)
+                    self.num_hint =4
+                
+                elif self.num_hint == 4 :
+                    self.hestory += f"> {self.value}\n"
+                    self.hestory += "  [AI]:You have used all hints \n\n"
+                    self.query_one("#hestory").update(self.hestory)  
+
+
+    # minsion 4
+
+        elif self.value == "ls" and self.num_mission == 4  :
+                self.hestory += f"> {self.value} \n"
+                self.hestory += "secret.enc\n\n"
+                self.query_one("#hestory").update(self.hestory)
+
+        elif command == "open" and self.num_mission == 4:
+                if argument is None:
+                    self.hestory += f"> {self.value} \n"
+                    self.hestory += "You must write file\n\n"
+                    self.query_one("#hestory").update(self.hestory)
+
+                elif  argument == "secret.enc":
+                        self.hestory += f"> {self.value} \n"
+                        self.hestory += "Decrypting...\nRecovered message:\n\nIf you are reading this...\nZEUS has found you.\n\nDo not trust the AI.\n\n\n Hint:Memory corruption detected\n3 fragments recoverable\n\n[AI]:That message is corrupted.\n[AI]:You were never supposed to see that.\n[AI]:Please continue carefully.\n\n [[ ACCESS LEVEL 3 ]]\nMemory layer unlocked\nType help..\n\n\n"
+                        self.query_one("#hestory").update(self.hestory)
+                        self.num_mission = 5
+
+                elif  argument !="secret.enc" :
+                        self.hestory += f"> {self.value} \n"
+                        self.hestory += "file is not found ❌\n\n"
+                        self.query_one("#hestory").update(self.hestory)
+        
+
+
+         
+            
+
 
         elif self.value == "clear":
             self.hestory = ""
