@@ -7,7 +7,7 @@ I created a hacking simulation game for a company called Zeus. I tried hard to m
 ### How to use it in macOS
 - download file game.zip from Releases
 - double click 
-- right click on game .app and click open Enjoy 
+- right click on game.app and click open Enjoy. 
 
 
 ---
@@ -16,6 +16,7 @@ commands
 Missions and more 
 
 ![Game Image](image_hacker_game.png)
+
 
 
 ##  Author (Youssef Osama)

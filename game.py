@@ -195,7 +195,7 @@ class HackerApp(App):
             if argument is None:
                 self.hestory += f"> {self.value} \n"
                 self.hestory += "command error You must write number \n\n"
-                self.query_one("#hestory").update(self.hestory)
+                self.query_one("#hestory").update(self.hestory)     
 
             elif  not argument.isdigit():
                 self.hestory += f"> {self.value} \n"
